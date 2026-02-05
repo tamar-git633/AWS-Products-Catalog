@@ -1,0 +1,36 @@
+<div class="store-container" [ngClass]="{
+    'theme-furniture': currentCategory() === 1,
+    'theme-electronics': currentCategory() === 2,
+    'theme-appliances': currentCategory() === 3
+}">
+  <header>
+    <h1>Product Catalog</h1>
+    <div class="separator"></div>
+  </header>
+
+  <nav class="category-menu">
+  <a [routerLink]="['/products', 1]" class="nav-btn" [class.active]="currentCategory() === 1">Furniture</a>
+  <a [routerLink]="['/products', 2]" class="nav-btn" [class.active]="currentCategory() === 2">Electronics</a>
+  <a [routerLink]="['/products', 3]" class="nav-btn" [class.active]="currentCategory() === 3">Appliances</a>
+</nav>
+
+  <div class="product-grid" *ngIf="products().length > 0; else loading">
+    <div *ngFor="let item of products()" class="product-card">
+      <div class="product-icon">
+        {{ currentCategory() === 1 ? '🪑' : currentCategory() === 2 ? '💻' : '🔌' }}
+      </div>
+      <div class="product-info">
+        <h3>{{ item.title || item.Name }}</h3>
+        <p class="product-id">Code: {{ item.product_id }}</p>
+        <button class="details-btn" [routerLink]="['/product', item.category_id, item.product_id]">
+          View Details
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<ng-template #loading>
+  <div class="loading-container">
+    <p>מתחבר לשרתי AWS... נא להמתין</p>
+  </div>
+</ng-template>

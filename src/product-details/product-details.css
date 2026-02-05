@@ -1,0 +1,114 @@
+/* פריסת העמוד המלאה */
+.details-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 95vh; /* תופס כמעט את כל גובה המסך */
+    background: #f9f9f9;
+    padding: 20px;
+    font-family: 'Assistant', sans-serif;
+    --primary: #3498db;
+}
+
+/* הגדרות צבע דינמיות לפי הקטגוריה */
+.theme-electronics { --primary: #27ae60; }
+.theme-appliances { --primary: #e67e22; }
+.theme-furniture { --primary: #3498db; }
+
+/* הקוביה המרכזית - גדולה ומרשימה */
+.details-card {
+    display: flex;
+    background: white;
+    width: 90vw; /* תופס 90% מרוחב המסך */
+    max-width: 1200px;
+    height: 70vh; /* גובה קבוע וגבוה לכרטיס */
+    border-radius: 40px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+    overflow: hidden;
+    border: 3px solid var(--primary);
+}
+
+/* אזור האייקון - גודל מקסימלי */
+.visual-section {
+    flex: 1.5; /* נותן יותר שטח לאייקון מאשר לטקסט */
+    background: #fdfdfd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* האייקון עצמו - ענק ומרכזי */
+.product-emoji {
+    font-size: 20rem; /* גודל ענק שמתאים לעמוד שלם */
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.details-card:hover .product-emoji {
+    transform: scale(1.1) rotate(3deg);
+}
+
+/* אזור המידע */
+.info-section {
+    flex: 1;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: white;
+    border-left: 2px solid #f0f0f0;
+}
+
+.info-section h1 {
+    font-size: 3.5rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.sku {
+    background: var(--primary);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 50px;
+    width: fit-content;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.description {
+    font-size: 1.3rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+.back-btn {
+    background: #2c3e50;
+    color: white;
+    border: none;
+    padding: 18px 45px;
+    border-radius: 15px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.back-btn:hover {
+    background: var(--primary);
+    transform: translateY(-5px);
+}
+
+/* התאמה למסכים קטנים - שהאייקון לא ייצא מהמסך */
+@media (max-width: 900px) {
+    .details-card {
+        flex-direction: column;
+        height: auto;
+        width: 95vw;
+    }
+    .product-emoji {
+        font-size: 12rem;
+        padding: 40px;
+    }
+}

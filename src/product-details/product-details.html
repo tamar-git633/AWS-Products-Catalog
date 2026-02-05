@@ -1,0 +1,28 @@
+<div class="details-container" *ngIf="product()" [ngClass]="{
+    'theme-furniture': product().category_id === 1,
+    'theme-electronics': product().category_id === 2,
+    'theme-appliances': product().category_id === 3
+}">
+  <div class="details-card">
+    <div class="visual-section">
+      <span class="product-emoji">
+        {{ product().category_id === 1 ? '🪑' : product().category_id === 2 ? '💻' : '🔌' }}
+      </span>
+    </div>
+    
+    <div class="info-section">
+      <h1>{{ product().title || product().Name }}</h1>
+      <p class="sku">Product ID: #{{ product().product_id }}</p>
+      
+      <div class="description">
+        <p>Premium quality item from category {{ product().category_id }}, retrieved directly from our cloud database.</p>
+      </div>
+      
+      <button class="back-btn" (click)="goBack()">Back to Shop</button>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!product()" class="loading">
+  <p>Connecting to Cloud Storage...</p>
+</div>
